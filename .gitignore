@@ -15,3 +15,7 @@ Thumbs.db
 # Local tooling
 .claude/
 .env
+
+# news_classification runtime output (fetched articles, approved-story desk files)
+news_classification/data/newsdesk.db
+news_classification/data/feeds/

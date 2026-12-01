@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NewsDesk — Wire Triage</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">N</span>
+      <div>
+        <h1>NewsDesk</h1>
+        <p class="brand-sub">Incoming wire, routed by model</p>
+      </div>
+    </div>
+
+    <div class="search">
+      <input id="search" type="search" placeholder="Search headlines…" autocomplete="off" aria-label="Search headlines">
+    </div>
+
+    <div class="topbar-actions">
+      <span id="last-fetch" class="muted small">—</span>
+      <button id="classify-open" class="btn btn-ghost">Classify a story</button>
+      <button id="fetch-now" class="btn btn-primary">
+        <span class="btn-label">Fetch now</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section>
+        <h2 class="side-title">Queue</h2>
+        <nav id="queue-nav" class="side-list">
+          <button class="side-item" data-view="new"><span>Inbox</span><span class="count" data-count="new">0</span></button>
+          <button class="side-item" data-view="review"><span>Needs review</span><span class="count count-warn" data-count="review">0</span></button>
+          <button class="side-item" data-view="approved"><span>Approved</span><span class="count" data-count="approved">0</span></button>
+          <button class="side-item" data-view="spiked"><span>Spiked</span><span class="count" data-count="spiked">0</span></button>
+        </nav>
+      </section>
+
+      <section>
+        <h2 class="side-title">Desks</h2>
+        <nav id="desk-nav" class="side-list"></nav>
+      </section>
+
+      <section class="side-foot">
+        <div class="metric">
+          <span class="metric-num" id="m-corrected">0</span>
+          <span class="muted small">editor corrections</span>
+        </div>
+        <a class="small link" href="/api/export/corrections.csv">Export corrections for retraining ↓</a>
+        <p class="muted tiny" id="feed-info"></p>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div class="main-head">
+        <div>
+          <h2 id="view-title">Inbox</h2>
+          <p id="view-sub" class="muted small"></p>
+        </div>
+        <div id="desk-bar" class="desk-bar"></div>
+      </div>
+      <div id="list" class="list" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <dialog id="classify-dialog" class="dialog">
+    <form method="dialog" class="dialog-inner" id="classify-form">
+      <div class="dialog-head">
+        <h2>Classify a story</h2>
+        <button class="icon-btn" value="cancel" aria-label="Close">×</button>
+      </div>
+      <label class="field">
+        <span>Headline</span>
+        <input id="c-title" type="text" maxlength="500" placeholder="e.g. Tata Motors unveils new electric SUV">
+      </label>
+      <label class="field">
+        <span>Article text <em class="muted">(optional)</em></span>
+        <textarea id="c-text" rows="6" maxlength="20000" placeholder="Paste the story body…"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="c-submit" class="btn btn-primary">Classify</button>
+      </div>
+      <div id="c-result" class="c-result" hidden></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
