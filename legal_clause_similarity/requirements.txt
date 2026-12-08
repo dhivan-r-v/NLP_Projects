@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+nltk
+spacy
+scikit-learn
+numpy>=2.0
+# spaCy English model (needed by engine.py):
+#   python -m spacy download en_core_web_sm

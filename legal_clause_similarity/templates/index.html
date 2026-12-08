@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clause Similarity Engine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23f7f5f0'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}?v={{ asset_version }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">§</span>
+      <span class="brand-name">Clause Similarity Engine</span>
+    </div>
+    <dl class="model-meta">
+      <div><dt>Reference clauses</dt><dd>{{ "{:,}".format(num_clauses) }}</dd></div>
+      <div><dt>Clause types</dt><dd>{{ num_classes }}</dd></div>
+      <div><dt>Embedding</dt><dd>Word2Vec · 100d</dd></div>
+    </dl>
+    <a class="topbar-link" href="/docs" target="_blank" rel="noopener">API reference</a>
+  </header>
+
+  <main class="workspace">
+    <!-- Input -->
+    <section class="pane pane-input" aria-labelledby="input-title">
+      <div class="pane-head">
+        <h2 id="input-title">Clause</h2>
+        <span class="counter" id="counter">0 words</span>
+      </div>
+
+      <div class="editor">
+        <textarea id="clause" spellcheck="false"
+          placeholder="Paste a clause from a contract, for example an indemnity, confidentiality or termination provision."></textarea>
+      </div>
+
+      <div class="toolbar">
+        <details class="samples" id="samples">
+          <summary>Load sample</summary>
+          <ul role="menu">
+            <li><button type="button" role="menuitem" data-sample="confidentiality">Confidentiality obligation</button></li>
+            <li><button type="button" role="menuitem" data-sample="termination">Termination for breach</button></li>
+            <li><button type="button" role="menuitem" data-sample="salary">Executive base salary</button></li>
+            <li><button type="button" role="menuitem" data-sample="severability">Severability</button></li>
+            <li><button type="button" role="menuitem" data-sample="indemnity">Indemnification</button></li>
+          </ul>
+        </details>
+        <button type="button" class="btn-text" id="clear">Clear</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn-primary" id="submit">
+          <span class="btn-label">Classify</span>
+          <kbd>Ctrl</kbd><kbd>↵</kbd>
+        </button>
+      </div>
+
+      <div class="history" id="history" hidden>
+        <h3>Recent</h3>
+        <ol id="history-list"></ol>
+      </div>
+    </section>
+
+    <!-- Output -->
+    <section class="pane pane-output" aria-labelledby="output-title" aria-live="polite">
+      <div class="pane-head">
+        <h2 id="output-title">Analysis</h2>
+        <button type="button" class="btn-text" id="copy-json" hidden>Copy JSON</button>
+      </div>
+
+      <!-- Empty -->
+      <div class="state state-empty" id="state-empty">
+        <p class="lede">The clause is embedded with the trained Word2Vec vectors and compared against every reference clause. The closest matches vote on its type.</p>
+        <h3>Types the model can return</h3>
+        <ul class="type-index" id="type-index"></ul>
+      </div>
+
+      <!-- Loading -->
+      <div class="state state-loading" id="state-loading" hidden>
+        <div class="sk sk-sm"></div>
+        <div class="sk sk-lg"></div>
+        <div class="sk-row"><div class="sk sk-block"></div><div class="sk sk-block"></div></div>
+        <div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div>
+      </div>
+
+      <!-- Error -->
+      <div class="state state-error" id="state-error" hidden>
+        <p class="error-title">Couldn't classify this text</p>
+        <p class="error-body" id="error-body"></p>
+      </div>
+
+      <!-- Result -->
+      <div class="state state-result" id="state-result" hidden>
+        <div class="verdict">
+          <span class="eyebrow">Predicted clause type</span>
+          <p class="verdict-label" id="r-label"></p>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span class="eyebrow">Confidence</span>
+            <span class="metric-value" id="r-conf"></span>
+            <div class="meter"><span id="r-conf-bar"></span></div>
+            <span class="metric-note">Share of the weighted vote from the 15 nearest clauses</span>
+          </div>
+          <div class="metric">
+            <span class="eyebrow">Similarity score</span>
+            <span class="metric-value" id="r-sim"></span>
+            <div class="meter"><span id="r-sim-bar"></span></div>
+            <span class="metric-note" id="r-sim-note"></span>
+          </div>
+        </div>
+
+        <p class="coverage" id="r-coverage"></p>
+
+        <h3 class="section-title">Candidate types</h3>
+        <table class="candidates">
+          <thead>
+            <tr><th scope="col">Type</th><th scope="col" class="num">Vote share</th><th scope="col" class="num">Best similarity</th></tr>
+          </thead>
+          <tbody id="r-candidates"></tbody>
+        </table>
+
+        <h3 class="section-title">Nearest reference clauses</h3>
+        <ol class="matches" id="r-matches"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script id="class-data" type="application/json">{{ classes | tojson }}</script>
+  <script src="{{ url_for('static', path='js/app.js') }}?v={{ asset_version }}" defer></script>
+</body>
+</html>
