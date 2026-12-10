@@ -1,0 +1,36 @@
+{
+  "documents": 50000,
+  "columns": [
+    "doc_id",
+    "title",
+    "text",
+    "category",
+    "keywords"
+  ],
+  "empty_values": {
+    "doc_id": 0,
+    "title": 0,
+    "text": 0,
+    "category": 0,
+    "keywords": 0
+  },
+  "duplicate_ids": 0,
+  "duplicate_texts": 0,
+  "categories": {
+    "education": 6250,
+    "automotive": 6250,
+    "food": 6250,
+    "travel": 6250,
+    "finance": 6250,
+    "technology": 6250,
+    "sports": 6250,
+    "health": 6250
+  },
+  "imbalance_ratio": 1.0,
+  "words_per_text": {
+    "min": 24,
+    "mean": 52.8,
+    "median": 52.0,
+    "max": 97
+  }
+}
