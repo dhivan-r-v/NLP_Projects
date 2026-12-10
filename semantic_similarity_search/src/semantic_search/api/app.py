@@ -71,7 +71,7 @@ def create_app(config_path: str | Path = "configs/config.yaml") -> FastAPI:
             app.state.service = None
         yield
 
-    app = FastAPI(title="Meaning Search", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="Semantic Similarity Search", version="1.0.0", lifespan=lifespan)
     app.state.config = config
     app.state.service = None
 

@@ -40,7 +40,7 @@ def test_bad_requests_rejected(client, params):
 
 
 def test_page_and_static_files(client):
-    assert "Meaning Search" in client.get("/").text
+    assert "Semantic Similarity Search" in client.get("/").text
     assert client.get("/static/app.js").status_code == 200
     assert client.get("/static/style.css").status_code == 200
 
