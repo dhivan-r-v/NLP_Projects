@@ -1,4 +1,4 @@
-# Meaning Search: Semantic Document Similarity
+# Semantic Similarity Search
 
 A search system that returns the documents closest in **meaning** to a query, not only the ones that
 share its words. FastText word vectors and cosine similarity do the ranking, a TF-IDF keyword search is
