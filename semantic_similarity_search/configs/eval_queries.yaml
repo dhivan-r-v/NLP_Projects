@@ -1,0 +1,25 @@
+# Evaluation queries. A document counts as relevant when its category is listed
+# for the query. Queries are searched in the held-out test split only.
+# For a different dataset, change the queries and categories.
+
+queries:
+  - query: "How do organizations detect and prevent cyberattacks?"
+    relevant_categories: [technology]
+  - query: "What happens during a cricket match?"
+    relevant_categories: [sports]
+  - query: "How do athletes prepare for competitions?"
+    relevant_categories: [sports]
+  - query: "How can people maintain a balanced diet?"
+    relevant_categories: [health]
+  - query: "What are ways to improve physical fitness?"
+    relevant_categories: [health]
+  - query: "How do banks decide interest rates on loans?"
+    relevant_categories: [finance]
+  - query: "Where can tourists find cheap flights and hotels?"
+    relevant_categories: [travel]
+  - query: "How do you cook a tasty dinner at home?"
+    relevant_categories: [food]
+  - query: "How do students prepare for entrance exams?"
+    relevant_categories: [education]
+  - query: "How do I maintain my car engine?"
+    relevant_categories: [automotive]

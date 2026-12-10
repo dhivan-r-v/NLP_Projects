@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semantic-search"
+version = "1.0.0"
+description = "Meaning-based document search using FastText embeddings and cosine similarity"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "gensim>=4.3",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "PyYAML",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+semantic-search = "semantic_search.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+semantic_search = ["web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,48 @@
+# Semantic search configuration.
+# Relative paths are resolved from the project root (the folder that contains "configs/").
+
+data:
+  path: data/raw/semantic_search_dataset.csv
+  id_column: doc_id
+  title_column: title
+  text_column: text
+  category_column: category        # used only for evaluation, never for training
+  keywords_column: keywords
+  title_boost: 2                   # repeat the title N times so it counts more
+  sample_rows: null                # e.g. 5000 for a quick test run
+
+preprocessing:
+  keep_negations: true             # keep "not", "no", "without" ... (they change meaning)
+  min_token_length: 2
+  extra_stop_words: []
+
+embedding:
+  vector_size: 100
+  window: 5
+  min_count: 1
+  epochs: 30
+  min_n: 3                         # character n-grams let FastText handle unseen words
+  max_n: 6
+  bucket: 100000                   # keeps the saved model small (gensim default is 2,000,000)
+  workers: 4                       # use 1 for exactly reproducible training
+  seed: 42
+
+tfidf:                             # keyword baseline
+  ngram_range: [1, 2]
+  max_features: 20000
+  sublinear_tf: true
+
+split:
+  test_size: 0.2
+  random_state: 42
+
+search:
+  default_top_k: 5
+
+evaluation:
+  k: 5
+  queries_file: configs/eval_queries.yaml
+
+paths:
+  model_file: artifacts/semantic_search_model.pkl
+  reports_dir: reports

@@ -1,0 +1,7 @@
+gensim>=4.3
+numpy
+pandas
+scikit-learn
+PyYAML
+fastapi>=0.110
+uvicorn>=0.29

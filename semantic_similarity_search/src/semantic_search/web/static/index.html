@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meaning Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Meaning Search</div>
+      <div class="brand-sub">Find documents by meaning, not just keywords</div>
+    </div>
+  </div>
+  <div class="stats" id="stats" aria-live="polite">
+    <div class="stat"><span class="stat-label">Documents indexed</span><span class="stat-value" id="stat-docs" data-count>–</span></div>
+    <div class="stat"><span class="stat-label">Domains</span><span class="stat-value" id="stat-cats" data-count>–</span></div>
+    <div class="stat"><span class="stat-label">Precision@5 (semantic)</span><span class="stat-value accent" id="stat-sem">–</span></div>
+    <div class="stat"><span class="stat-label">Precision@5 (keyword)</span><span class="stat-value" id="stat-kw">–</span></div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <h1>Search what you <span class="underline">mean</span>.</h1>
+    <form id="form" class="search-row" autocomplete="off">
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label for="q" class="sr-only">Search query</label>
+        <input id="q" name="q" type="text" maxlength="300" placeholder="Describe what you are looking for…" required>
+      </div>
+      <div class="k-box">
+        <label for="k">Results</label>
+        <select id="k">
+          <option>3</option><option selected>5</option><option>10</option><option>20</option><option>50</option>
+        </select>
+      </div>
+      <button type="submit" class="go" id="go"><span>Search</span></button>
+    </form>
+
+    <div class="tools">
+      <div class="examples" id="examples">
+        <span class="muted">Try:</span>
+        <button type="button" class="chip">protecting computers from hackers</button>
+        <button type="button" class="chip">cheap flights and hotels for tourists</button>
+        <button type="button" class="chip">how to keep my car engine healthy</button>
+        <button type="button" class="chip">docctor presribes medicin</button>
+      </div>
+      <div class="seg" role="group" aria-label="Search method" id="seg">
+        <span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span>
+        <button type="button" data-method="compare" class="on">Compare</button>
+        <button type="button" data-method="semantic">Semantic</button>
+        <button type="button" data-method="keyword">Keyword</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="understood" class="understood" hidden></section>
+
+  <section id="results" class="results" aria-live="polite"></section>
+
+  <section id="welcome" class="welcome">
+    <div class="welcome-card"><strong>Meaning, not matching.</strong> “hackers” finds cyber-security documents even when the word never appears.</div>
+    <div class="welcome-card"><strong>Typos are fine.</strong> FastText builds vectors from character pieces, so misspelled words still work.</div>
+    <div class="welcome-card"><strong>Compare mode</strong> shows semantic search next to the TF-IDF keyword baseline.</div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

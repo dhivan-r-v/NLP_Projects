@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# generated files (the model is >100 MB; rebuild it with `train`)
+artifacts/*.pkl
+artifacts/*.tmp
+reports/*
+!reports/.gitkeep
+!reports/metrics.csv
+!reports/data_profile.json

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Inter, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Semantic Similarity Search architecture</title>
+  <desc id="d">Offline training pipeline from CSV to a pickled model, and the online serving path from the browser through FastAPI and SearchService to the semantic and keyword engines.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52525B"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7A1F2B"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#F3F3F4"/>
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#18181B">Semantic Similarity Search: architecture</text>
+  <text x="40" y="68" font-size="14" fill="#52525B">FastText document vectors + cosine similarity, with a TF-IDF keyword baseline</text>
+
+  <!-- Lane 1 -->
+  <rect x="40" y="92" width="1120" height="200" rx="16" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="60" y="122" font-size="15" font-weight="700" fill="#7A1F2B">OFFLINE · training pipeline</text>
+  <text x="330" y="122" font-size="13" fill="#52525B">python -m semantic_search train</text>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="75" y="150" width="150" height="108" rx="12" fill="#EFEFF0" stroke="#A1A1AA"/>
+    <text x="150" y="176" font-weight="700" fill="#18181B">Dataset CSV</text>
+    <text x="150" y="198" fill="#3F3F46">doc_id, title, text,</text>
+    <text x="150" y="216" fill="#3F3F46">category, keywords</text>
+    <text x="150" y="238" fill="#52525B" font-size="12">50,000 docs · 8 domains</text>
+
+    <rect x="255" y="150" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#A1A1AA"/>
+    <text x="330" y="176" font-weight="700" fill="#18181B">Load + preprocess</text>
+    <text x="330" y="198" fill="#3F3F46">validate columns</text>
+    <text x="330" y="216" fill="#3F3F46">lowercase · tokenize</text>
+    <text x="330" y="234" fill="#3F3F46">remove stop words</text>
+
+    <rect x="435" y="150" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#A1A1AA"/>
+    <text x="510" y="176" font-weight="700" fill="#18181B">Stratified split</text>
+    <text x="510" y="198" fill="#3F3F46">80% train (40,000)</text>
+    <text x="510" y="216" fill="#3F3F46">20% test (10,000)</text>
+    <text x="510" y="238" fill="#52525B" font-size="12">labels never used to train</text>
+
+    <rect x="615" y="150" width="150" height="108" rx="12" fill="#F5E6E8" stroke="#7A1F2B"/>
+    <text x="690" y="176" font-weight="700" fill="#6B1A25">Train models</text>
+    <text x="690" y="198" fill="#3F3F46">FastText skip-gram</text>
+    <text x="690" y="216" fill="#3F3F46">char n-grams 3–6</text>
+    <text x="690" y="234" fill="#3F3F46">TF-IDF (1–2 grams)</text>
+
+    <rect x="795" y="150" width="150" height="108" rx="12" fill="#FFFFFF" stroke="#A1A1AA"/>
+    <text x="870" y="176" font-weight="700" fill="#18181B">Index + evaluate</text>
+    <text x="870" y="198" fill="#3F3F46">encode all documents</text>
+    <text x="870" y="216" fill="#3F3F46">search the test split</text>
+    <text x="870" y="234" fill="#3F3F46">P@k · MRR · nDCG</text>
+
+    <rect x="975" y="150" width="150" height="108" rx="12" fill="#7A1F2B"/>
+    <text x="1050" y="176" font-weight="700" fill="#FFFFFF">Model pickle</text>
+    <text x="1050" y="198" fill="#F5E6E8">semantic + tfidf</text>
+    <text x="1050" y="216" fill="#F5E6E8">test_doc_ids</text>
+    <text x="1050" y="234" fill="#F5E6E8">metadata</text>
+  </g>
+  <g stroke="#52525B" stroke-width="2" fill="none" marker-end="url(#ah)">
+    <path d="M225 204H251"/><path d="M405 204H431"/><path d="M585 204H611"/><path d="M765 204H791"/><path d="M945 204H971"/>
+  </g>
+
+  <!-- Lane 2 -->
+  <rect x="40" y="336" width="1120" height="384" rx="16" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="60" y="366" font-size="15" font-weight="700" fill="#7A1F2B">ONLINE · serving</text>
+  <text x="215" y="366" font-size="13" fill="#52525B">python -m semantic_search serve</text>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="75" y="430" width="150" height="100" rx="12" fill="#EFEFF0" stroke="#A1A1AA"/>
+    <text x="150" y="458" font-weight="700" fill="#18181B">Browser</text>
+    <text x="150" y="480" fill="#3F3F46">HTML · CSS · JS</text>
+    <text x="150" y="498" fill="#3F3F46">search box, top_k,</text>
+    <text x="150" y="516" fill="#3F3F46">3 search modes</text>
+
+    <rect x="270" y="430" width="160" height="100" rx="12" fill="#FFFFFF" stroke="#A1A1AA"/>
+    <text x="350" y="458" font-weight="700" fill="#18181B">FastAPI</text>
+    <text x="350" y="480" fill="#3F3F46">GET /api/search</text>
+    <text x="350" y="498" fill="#3F3F46">GET /api/stats</text>
+    <text x="350" y="516" fill="#3F3F46">validates q, top_k</text>
+
+    <rect x="475" y="430" width="160" height="100" rx="12" fill="#FFFFFF" stroke="#A1A1AA"/>
+    <text x="555" y="458" font-weight="700" fill="#18181B">SearchService</text>
+    <text x="555" y="480" fill="#3F3F46">loads the pickle once</text>
+    <text x="555" y="498" fill="#3F3F46">at start-up</text>
+    <text x="555" y="516" fill="#3F3F46">routes by method</text>
+
+    <rect x="700" y="388" width="230" height="116" rx="12" fill="#F5E6E8" stroke="#7A1F2B"/>
+    <text x="815" y="414" font-weight="700" fill="#6B1A25">Semantic engine</text>
+    <text x="815" y="436" fill="#3F3F46">clean query (same preprocessing)</text>
+    <text x="815" y="454" fill="#3F3F46">average FastText word vectors</text>
+    <text x="815" y="472" fill="#3F3F46">cosine similarity vs all docs</text>
+    <text x="815" y="490" fill="#3F3F46">unseen / misspelled words OK</text>
+
+    <rect x="700" y="536" width="230" height="100" rx="12" fill="#EFEFF0" stroke="#A1A1AA"/>
+    <text x="815" y="562" font-weight="700" fill="#18181B">Keyword engine (baseline)</text>
+    <text x="815" y="584" fill="#3F3F46">TF-IDF query vector</text>
+    <text x="815" y="602" fill="#3F3F46">cosine similarity</text>
+    <text x="815" y="620" fill="#3F3F46">drops zero-score results</text>
+
+    <rect x="975" y="430" width="150" height="100" rx="12" fill="#FFFFFF" stroke="#A1A1AA"/>
+    <text x="1050" y="458" font-weight="700" fill="#18181B">Ranked top_k</text>
+    <text x="1050" y="480" fill="#3F3F46">rank, score, title,</text>
+    <text x="1050" y="498" fill="#3F3F46">category, keywords,</text>
+    <text x="1050" y="516" fill="#3F3F46">text snippet</text>
+  </g>
+  <g stroke="#52525B" stroke-width="2" fill="none" marker-end="url(#ah)">
+    <path d="M225 470H266"/><path d="M430 470H471"/>
+    <path d="M635 470H667V446H696"/><path d="M635 490H667V586H696"/>
+    <path d="M930 446H952V470H971"/><path d="M930 586H952V490H971"/>
+  </g>
+  <!-- model load -->
+  <path d="M1050 258V312H555V426" stroke="#7A1F2B" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#am)"/>
+  <text x="810" y="306" font-size="12" fill="#7A1F2B" text-anchor="middle">model loaded once at start-up (no retraining)</text>
+  <!-- response -->
+  <path d="M1050 534V676H150V534" stroke="#52525B" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#ah)"/>
+  <text x="600" y="696" font-size="12" fill="#52525B" text-anchor="middle">JSON response drawn as animated result cards</text>
+  <text x="248" y="462" font-size="12" fill="#52525B" text-anchor="middle">query</text>
+</svg>
