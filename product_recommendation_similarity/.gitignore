@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# The VS Code run settings are part of this project
+!.vscode/
+
+# Comparison models: not used by the app, and large. The notebook recreates them.
+saved_models/fasttext*
+saved_models/tfidf*
+
+# Drafts for posts
+linkedin-images/

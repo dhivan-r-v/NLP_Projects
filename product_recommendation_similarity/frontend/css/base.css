@@ -1,0 +1,48 @@
+/* Colours come from supermarket shelf labels: black print on yellow card.
+   The ground stays white because the product photos have white backgrounds. */
+:root {
+  color-scheme: light;
+  --label: #ffd21f;
+  --label-line: #c79e00;
+  --ink: #151515;
+  --ink-soft: #5a5a5a;
+  --line: #dedede;
+  --paper: #ffffff;
+  --hover: #f5f5f5;
+  --gutter: clamp(16px, 2.5vw, 36px);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.45 Archivo, "Segoe UI", Arial, sans-serif;
+}
+
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+
+h1 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+#content:focus { outline: none; }
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

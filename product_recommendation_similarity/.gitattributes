@@ -1,0 +1,8 @@
+# Windows needs these line endings to run the script
+*.bat text eol=crlf
+
+# Keep data files byte for byte
+*.csv -text
+*.model binary
+*.npy binary
+*.joblib binary
